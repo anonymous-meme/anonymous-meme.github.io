@@ -332,7 +332,7 @@ function closeComments(){
 
 function renderComments(comments){
     document.querySelector('.comment-page .main').innerHTML = '';
-    for(var i = 0; i<comments.length; i++){
+    for(var i = comments.length-1; i>=0; i++){
         var author = authors.find(x=> x.id == comments[i].author);
         document.querySelector('.comment-page .main').innerHTML += `
             <div class="card">
