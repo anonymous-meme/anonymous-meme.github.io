@@ -16,6 +16,11 @@ async function getPosts(loaded){
     const data = await response.json();
 
     if(data.success){
+        if(data.posts.length === 0){
+            hasMorePosts = false;
+            document.querySelector('.infinity-loader').style.display = 'none';
+            return;
+        }
         renderPosts(data.posts);
     }
     else{
@@ -32,6 +37,12 @@ function renderPosts(posts){
 
         var author = authors.find(x => Number(x.id) == Number(post.author));
 
+        var imageHTML = ``;
+
+        if(post.image && post.image.trim() !== ''){
+            imageHTML = `<img src="${post.image}" class="post-image">`;
+        }
+
         var card = `
             <div class="card" id="id${post.id}">
             <div class="left">
@@ -44,6 +55,9 @@ function renderPosts(posts){
                 </div>
                 <div class="p2">
                     ${post.text.replace(/\r?\n/g, '<br>')} 
+                </div>
+                <div class="p3">
+                    ${imageHTML} 
                 </div>
                 <div class="controls">
                     <div class="reactions">
@@ -198,6 +212,7 @@ async function sendPostReq(text){
         form.append("action", "publishPost");
         form.append("author", localStorage.getItem('author'));
         form.append("text", text);
+        form.append("image", uploadedImageData);
 
 
         const response = await fetch(API, {
@@ -446,3 +461,106 @@ setInterval(async () => {
     }
     updating = false;
 }, 2000);
+
+
+
+
+function fileInputClicked() {
+    document.querySelector('#file').click();
+}
+
+let uploadedImageData = "";
+
+document.querySelector('#file').addEventListener('change', function () {
+    const file = this.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+        alert('Please select an image!');
+        return;
+    }
+
+    const preview = document.querySelector('.editor-page .preview');
+    const previewImg = preview.querySelector('img');
+
+    try {
+        const image = new Image();
+        const url = URL.createObjectURL(file);
+
+        image.onload = () => {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            const maxSize = 300;
+            const scale = Math.min(
+                maxSize / image.width,
+                maxSize / image.height,
+                1
+            );
+
+            canvas.width = Math.round(image.width * scale);
+            canvas.height = Math.round(image.height * scale);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+            let quality = 0.65;
+            let data;
+
+            do {
+                data = canvas.toDataURL('image/jpeg', quality);
+                quality -= 0.1;
+            } while (data.length > 45000 && quality >= 0.3);
+
+            // Further reduce resolution if necessary
+            while (data.length > 45000 && canvas.width > 50) {
+                canvas.width = Math.round(canvas.width * 0.7);
+                canvas.height = Math.round(canvas.height * 0.7);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+                data = canvas.toDataURL('image/jpeg', 0.4);
+            }
+
+            uploadedImageData = data;
+
+            // Show preview using existing HTML img
+            previewImg.src = data;
+            preview.classList.add('active');
+
+            console.log('Compressed image:', (data.length / 1024).toFixed(2), 'KB');
+
+            URL.revokeObjectURL(url);
+        };
+
+        image.onerror = () => {
+            URL.revokeObjectURL(url);
+            alert('Unable to load image!');
+        };
+
+        image.src = url;
+
+    } catch (error) {
+        console.error(error);
+        URL.revokeObjectURL(url);
+        alert('Image compression failed!');
+    }
+});
+
+
+// Delete uploaded image
+document.querySelector('.editor-page .preview .delete').addEventListener('click', function () {
+    uploadedImageData = '';
+
+    document.querySelector('#file').value = '';
+
+    const preview = document.querySelector('.editor-page .preview');
+
+    preview.querySelector('img').src = '';
+    preview.classList.remove('active');
+});

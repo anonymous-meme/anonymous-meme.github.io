@@ -6,7 +6,7 @@ function doPost(e) {
     result = getPosts(JSON.parse(e.parameter.loaded));
   }
   else if (e.parameter.action == "publishPost") {
-    result = publishPost(e.parameter.author, e.parameter.text);
+    result = publishPost(e.parameter.author, e.parameter.text, e.parameter.image);
   }
   else if (e.parameter.action == "sendReaction") {
     result = sendReaction(e.parameter.id, e.parameter.reaction);
@@ -48,7 +48,8 @@ function getPosts(loaded){
         time: data[i][2],
         text: data[i][3],
         reactions: JSON.parse(data[i][4]),
-        totalComments: JSON.parse(data[i][6]).length
+        totalComments: JSON.parse(data[i][6]).length,
+        image: data[i][7]
       });
     }
     if(posts.length>=20){
@@ -86,7 +87,7 @@ function getUpdates(loaded){
 }
 
 
-function publishPost(author, text){
+function publishPost(author, text, image){
     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("posts");
     const id = Utilities.getUuid();
     const time = Date.now();
@@ -101,7 +102,8 @@ function publishPost(author, text){
         text,
         reactions,
         status,
-        comments
+        comments,
+        image
     ]);
 
     return {

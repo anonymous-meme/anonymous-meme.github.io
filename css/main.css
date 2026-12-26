@@ -105,6 +105,13 @@ body{
     line-height: 25px;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
+.main-container .card .right .p3{
+    margin-bottom: 16px;
+}
+.main-container .card .right .p3 .post-image{
+    width: calc(100% - 16px);
+    border-radius: 8px;
+}
 .main-container .card .right .controls .reactions{
     display: flex;
     align-items: center;
@@ -375,9 +382,56 @@ body{
     border: none;
     outline: none;
     padding: 12px;
-    min-height: 300px;
+    min-height: 100px;
     font-size: 16px;
     color: #fff;
+}
+
+.editor-page .main .add-image-btn{
+    padding: 12px;
+    border: 2px solid #0080ff;
+    margin-top: 16px;
+    border-radius: 8px;
+    color: #0080ff;
+    text-align: center;
+    font-size: 14px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.editor-page .main .preview{
+    width: 100px;
+    height: 100px;
+    border: 1px solid #999;
+    margin-top: 12px;
+    border-radius: 12px;
+    position: relative;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: none;
+}
+.editor-page .main .preview.active{
+    display: block;
+}
+.editor-page .main .preview img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+}
+.editor-page .main .preview .delete{
+    width: 20px;
+    aspect-ratio: 1 / 1;
+    background: red;
+    color: #fff;
+    border-radius: 50%;
+    position: absolute;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    right: 4px;
+    top: 4px;
 }
 
 .editor-page .main .btns{
