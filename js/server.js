@@ -82,7 +82,8 @@ function getUpdates(loaded){
 
   return{
     success: true,
-    updates: updates
+    updates: updates,
+    posts: posts
   }
 }
 

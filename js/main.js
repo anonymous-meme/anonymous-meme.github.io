@@ -32,7 +32,7 @@ async function getPosts(loaded){
 
 function renderPosts(posts){
     for(var i=0; i<posts.length; i++){
-        var post = posts[i]
+        var post = posts[i];
         loadedPosts.push(post.id);
 
         var author = authors.find(x => Number(x.id) == Number(post.author));
