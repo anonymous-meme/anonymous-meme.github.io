@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Site</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+
+
+    <div class="editor-page">
+        <div class="header">
+            <div onclick="closeEditor();" class="back-btn"><i class="fa fa-arrow-left" aria-hidden="true"></i></div>
+            <div class="title">Create Post</div>
+        </div>
+        <div class="main">
+            <div class="author">
+                <div class="pp"></div>
+                <div class="name"></div>
+            </div>
+            <textarea class="text" name="" id="" placeholder="Write here..."></textarea>
+            <div class="btns">
+                <button onclick="publishPostReq();" class="publish-post-btn">Publish Post <i class="fa fa-paper-plane" aria-hidden="true"></i> <div class="loader"></div></button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="character-dialog-filter">
+
+        <div class="dialog">
+            <div class="head">Choose Character</div>
+            <div class="name">Adolf</div>
+            <div class="characters">
+                
+            </div>
+            <button class="action-btn" onclick="closeCharacterDialog();">Select</button>
+        </div>
+
+    </div>
+
+    <div class="create-btn" onclick="openEditor();">+</div>
+
+    <div class="top-banner">
+        <div class="logo"></div>
+        <div onclick="openCharacterDialog();selectCharacter(localStorage.getItem('author'));" class="character-icon"></div>
+    </div>
+
+    <div class="main-container">
+
+        
+    </div>
+
+    <div class="infinity-loader">
+        <div class="loader"></div>
+    </div>
+
+
+
+    <div class="comment-page">
+        <div class="header">
+            <div onclick="closeComments();" class="back-btn"><i class="fa fa-arrow-left" aria-hidden="true"></i></div>
+            <div class="title">Comments</div>
+        </div>
+        <div class="main">
+            
+        </div>
+        <div class="input-bar">
+            <div oninput="checkCommentInput();" class="textarea" contenteditable="true" data-placeholder="Write your comment..." placeholder="Write your comment..."></div>
+            <div onclick="sendComment();" class="send-comment-btn disabled">
+                <i class="fa fa-paper-plane" aria-hidden="true"></i>
+                <div class="loader"></div>
+            </div>
+        </div>
+    </div>
+    
+<script src="js/authors.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
